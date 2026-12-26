@@ -1,5 +1,5 @@
 from database import db
-from datetime import datetime
+from datetime import datetime, timezone
 
 class StudySession(db.Model):
     __tablename__ = "study_sessions"
@@ -11,4 +11,4 @@ class StudySession(db.Model):
     actual_hours = db.Column(db.Float, nullable=True)
     completed = db.Column(db.Boolean, default=False)
     notes = db.Column(db.Text, nullable=True)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc).replace(tzinfo=None))

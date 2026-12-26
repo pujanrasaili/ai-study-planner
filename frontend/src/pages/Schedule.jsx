@@ -23,7 +23,7 @@ export default function Schedule() {
       const res = await api.post('/schedule/generate')
       setSchedule(res.data.schedule)
       if (!res.data.ai_generated) {
-        toast('Add GROQ_API_KEY in backend .env for AI schedules', { icon: '⚡' })
+        toast(res.data.message || 'AI schedule unavailable. Try again later.', { icon: '⚡' })
       } else {
         toast.success('AI schedule generated!')
       }

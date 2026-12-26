@@ -13,7 +13,7 @@ export default function Register() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    if (form.password.length < 6) { toast.error('Password must be 6+ chars'); return }
+    if (form.password.length < 8 || form.password.length > 256 || !form.password.trim()) { toast.error('Password must be 8 to 256 characters'); return }
     setLoading(true)
     try {
       await register(form.name, form.email, form.password)

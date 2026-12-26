@@ -112,11 +112,11 @@ export default function Dashboard() {
           <h2 style={{ fontSize: 20, marginBottom: 16 }}>Quick Actions</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {[
-              { to: '/schedule', icon: Calendar, label: 'Generate AI Schedule', color: 'var(--accent)' },
+              { to: '/schedule', icon: Calendar, label: 'Generate AI Schedule', color: '#7c6af7' },
               { to: '/subjects', icon: BookOpen, label: 'Add Subject', color: '#10b981' },
               { to: '/progress', icon: TrendingUp, label: 'View Progress', color: '#f59e0b' },
             ].map(({ to, icon: Icon, label, color }) => (
-              <Link key={to} to={to} style={{ textDecoration: 'none' }}>
+              <Link key={to} to={to} className="dashboard-action">
                 <div className="card" style={{
                   padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 14,
                   cursor: 'pointer', transition: 'border-color 0.2s', borderColor: 'var(--border)'
