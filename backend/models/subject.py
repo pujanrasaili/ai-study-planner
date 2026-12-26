@@ -1,5 +1,5 @@
 from database import db
-from datetime import datetime
+from datetime import datetime, timezone
 
 class Subject(db.Model):
     __tablename__ = "subjects"
@@ -12,6 +12,6 @@ class Subject(db.Model):
     color = db.Column(db.String(20), default="#6366f1")
     completed_topics = db.Column(db.Integer, default=0)
     total_topics = db.Column(db.Integer, default=10)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc).replace(tzinfo=None))
 
     sessions = db.relationship("StudySession", backref="subject", lazy=True, cascade="all, delete")
