@@ -1,6 +1,6 @@
 # StudyAI — AI-Powered Study Planner
 
-A full-stack web application that helps students plan their studies intelligently using AI. Built with **React + Vite** (frontend) and **Python Flask** (backend), powered by **Groq (Llama 3)** for AI schedule generation.
+A full-stack web application that helps students plan their studies intelligently using AI. Built with **React + Vite** (frontend) and **Python Flask** (backend), powered by **Groq** for AI schedule generation.
 
 ---
 
@@ -12,7 +12,7 @@ https://ai-study-planner-weld.vercel.app
 
 - **JWT Authentication** — Secure register/login
 - **Subject Management** — Add subjects with exam dates, difficulty, and topic tracking
-- **AI Schedule Generator** — Groq Llama 3 creates a personalized 7-day study plan
+- **AI Schedule Generator** — Groq AI creates a personalized 7-day study plan
 - **Pomodoro Timer** — Circular timer with 25min focus, 5min & 15min breaks
 - **Progress Tracking** — Charts showing study hours, streaks, and topic completion
 - **Study Streaks** — Stay motivated with daily streak tracking
@@ -24,10 +24,10 @@ https://ai-study-planner-weld.vercel.app
 
 | Layer | Tech |
 |-------|------|
-| Frontend | React 18, Vite, React Router v6, Recharts |
+| Frontend | React 18, Vite, React Router v7, Recharts |
 | Backend | Python Flask, SQLAlchemy, Flask-JWT-Extended |
 | Database | SQLite (dev) / PostgreSQL (prod) |
-| AI | Groq API (Llama 3) |
+| AI | Groq API |
 | Auth | JWT Tokens |
 
 ---
@@ -66,7 +66,7 @@ Backend runs on `http://localhost:5000`
 cd frontend
 
 # Install dependencies
-npm install
+npm ci
 
 # Run dev server
 npm run dev
@@ -83,6 +83,7 @@ Create `backend/.env`:
 DATABASE_URL=sqlite:///studyplanner.db
 JWT_SECRET_KEY=your-super-secret-key-here
 GROQ_API_KEY=your-groq-api-key-here
+GROQ_MODEL=openai/gpt-oss-20b
 ```
 
 Get your free Groq API key at: https://console.groq.com
@@ -143,3 +144,64 @@ GitHub: [@pujanrasaili](https://github.com/pujanrasaili)
 ## License
 
 MIT License — feel free to use and modify.
+
+---
+
+## Testing and Reliability
+
+### Development requirements
+
+- Python 3.13
+- Node.js 24
+- npm
+
+### Backend regression tests
+
+Run the following commands:
+
+    cd backend
+    python -m pip install -r requirements.txt
+    python -m pip check
+    python -B -W error::DeprecationWarning -m unittest discover -v
+
+The automated tests cover authentication, input validation, subject
+ownership, study session isolation, malformed AI responses, provider
+failures, configurable AI models and CORS behavior.
+
+Tests use isolated in-memory SQLite databases and mocked AI responses.
+No Groq credentials or production database access are required.
+
+### Frontend build
+
+    cd frontend
+    npm ci
+    npm run build
+    npm audit
+
+The npm lockfile provides reproducible frontend dependency installations.
+
+### Continuous integration
+
+GitHub Actions runs backend regression tests and frontend production
+builds on Windows and Ubuntu for pull requests and pushes to main.
+
+### AI configuration
+
+Set GROQ_API_KEY in the backend environment to enable AI-generated
+schedules. GROQ_MODEL selects the Groq model.
+
+The default model is openai/gpt-oss-20b. When the AI service is unavailable
+or a response cannot be validated, the application displays general
+study tips instead of reporting a successful AI-generated schedule.
+
+### Deployment configuration
+
+Production must use a persistent, securely generated JWT_SECRET_KEY.
+Without one, the application generates a temporary key, and existing
+authentication tokens may become invalid after a restart.
+
+Configure VITE_API_URL for the deployed backend. Keep production
+credentials and database configuration outside the repository.
+
+Dependency audits identify known package vulnerabilities but do not
+guarantee that the entire application is vulnerability-free.
